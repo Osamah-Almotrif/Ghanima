@@ -26,10 +26,10 @@ It never presses the store's button for you. Make sure the price is zero before 
 
 ## Install
 
-1. Download the project and put it in a permanent folder. The browser runs the extension from there, so don't move or delete it later.
+1. [Download the ZIP](https://github.com/Osamah-Almotrif/Ghanima/archive/refs/heads/main.zip) and extract it to a permanent folder. The browser runs the extension from there, so don't move or delete it later.
 2. Open `edge://extensions` in Edge, or `chrome://extensions` in Chrome.
 3. Turn on **Developer mode** and leave it on.
-4. Click **Load unpacked** and choose the folder.
+4. Click **Load unpacked** and choose the folder that has `manifest.json` directly inside it, usually `Ghanima-main`. If you see "Manifest file is missing", open the folder and choose the one inside.
 5. Pin the icon from the extensions button 🧩. The shortcut is <kbd>Alt</kbd> + <kbd>G</kbd>.
 
 After any change to the code, click the reload button ⟳ on the Ghanima card in the extensions page.

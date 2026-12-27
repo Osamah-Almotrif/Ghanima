@@ -28,10 +28,10 @@
 
 ## التركيب
 
-1. نزّل المشروع وحطه في مجلد ثابت. المتصفح يشغّل الإضافة منه، فلا تنقله ولا تحذفه بعدين.
+1. [نزّل ملف ZIP](https://github.com/Osamah-Almotrif/Ghanima/archive/refs/heads/main.zip) وفك الضغط عنه في مجلد ثابت. المتصفح يشغّل الإضافة منه، فلا تنقله ولا تحذفه بعدين.
 2. افتح <code>edge://extensions</code> في Edge، أو <code>chrome://extensions</code> في Chrome.
 3. شغّل **Developer mode** وخلّه شغّال.
-4. اضغط **Load unpacked** واختر المجلد.
+4. اضغط **Load unpacked** واختر المجلد اللي فيه ملف <code>manifest.json</code> مباشرة، وغالبًا اسمه <code>Ghanima-main</code>. لو طلع لك Manifest file is missing، ادخل المجلد واختر اللي داخله.
 5. ثبّت الأيقونة من زر الإضافات 🧩. الاختصار <kbd>Alt</kbd> + <kbd>G</kbd>.
 
 بعد أي تعديل في الكود، اضغط زر إعادة التحميل ⟳ على بطاقة غنيمة في صفحة الإضافات.
