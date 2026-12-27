@@ -57,6 +57,13 @@ async function toggle(g, isOpen) {
   card.scrollIntoView({ block: 'nearest' });
 }
 
+// من سؤال "أخذت؟": تكبر اللعبة في القائمة وتنزل لها
+async function showInList(g) {
+  picked = g.key;
+  await render();
+  cardOf(g.key).scrollIntoView({ block: 'nearest' });
+}
+
 function heading(g, isOpen, alone) {
   const name = el('bdi', { textContent: titleOf(g) });
   if (alone) return el('h3', {}, name);
@@ -80,7 +87,7 @@ function row(g) {
 
 function renderList(list) {
   const open = openKey(list);
-  const focused = document.activeElement?.closest?.('.pick') && document.activeElement.closest('article')?.dataset.key;
+  const focused = document.activeElement?.matches?.('.pick:focus-visible') && document.activeElement.closest('article')?.dataset.key; // للكيبورد بس
   $('#list').replaceChildren(...list.map((g) => (g.key === open ? big(g, list.length === 1) : row(g))));
   shownKeys = list.map((g) => g.key);
   if (focused) cardOf(focused)?.querySelector('.pick')?.focus({ preventScroll: true });
@@ -109,10 +116,13 @@ async function render() {
   // فتحت صفحتها؟ الأداة ما تشوف مكتبتك، فتسألك.
   const asked = list.filter((g) => s.opened[g.key]).slice(0, 2);
   $('#ask').replaceChildren(...asked.map((g) => el('div', {},
-    el('p', {}, t.didYou[0], el('bdi', { textContent: titleOf(g) }), t.didYou[1]),
-    el('button', { textContent: t.got, on: { click: act(() => mark(g, 'claimed')) } }),
-    el('button', { textContent: t.notYet, on: { click: act(() => mark(g, null)) } }),
-    el('button', { textContent: t.nope, on: { click: act(() => mark(g, 'ignored')) } }),
+    el('button', { className: 'peek', title: t.expand, ariaLabel: `${t.expand}: ${titleOf(g)}`, on: { click: () => showInList(g) } }, art(g)),
+    el('div', {}, el('p', {}, t.didYou[0], el('bdi', { textContent: titleOf(g) }), t.didYou[1]),
+      el('p', { className: 'meta', textContent: join(storeText(g), worthText(g)) }),
+      el('div', { className: 'answers' },
+        el('button', { textContent: t.got, on: { click: act(() => mark(g, 'claimed')) } }),
+        el('button', { textContent: t.notYet, on: { click: act(() => mark(g, null)) } }),
+        el('button', { textContent: t.nope, on: { click: act(() => mark(g, 'ignored')) } }))),
     safeDirectUrl(g.direct) && el('button', { className: 'direct', textContent: t.direct, on: { click: () => openGame(g, true) } }))));
 
   renderList(list);

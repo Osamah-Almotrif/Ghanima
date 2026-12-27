@@ -36,7 +36,7 @@ export const LANGS = {
     open: 'افتحها', openInStore: 'افتحها في المتجر', openLabel: (g, s) => `افتح ${g} في ${s}`,
     got: 'أخذتها', gotLabel: (g) => `أخذت ${g}`, nope: 'ما أبيها', nopeLabel: (g) => `ما أبي ${g}`,
     expand: 'كبّرها', collapse: 'صغّرها',
-    didYou: ['أخذت ', '؟'], notYet: 'لسا', direct: 'ما لقيتها؟ افتح صفحتها عن طريق GamerPower',
+    didYou: ['أخذت ', '؟'], notYet: 'توني', direct: 'ما لقيتها؟ افتح صفحتها عن طريق GamerPower',
     emptyTitle: 'ما بقى شي', emptyOn: 'بيجيك تنبيه أول ما تنزل لعبة مجانية.', emptyOff: 'فعّل التنبيهات من الإعدادات عشان ما يفوتك الجاي.',
     tour: (n) => `خذها وحدة وحدة (${n})`,
     roundsTitle: 'شيّك عليها بنفسك', checked: 'شيّكت', checkedLabel: (r) => `شيّكت على ${r}`, openRound: (r) => `افتح ${r}`,
