@@ -1,9 +1,8 @@
 import { t } from './i18n.js';
 import {
-  EPIC_FEED, GP_FEED, HOUR, LUNA_FEED, ROUNDS, dueRounds, loadState, merge, parseEpic, parseGamerPower, parseLuna, safeOpenUrl, storeName, timeLeft, titleOf, waiting,
+  EPIC_FEED, GP_FEED, HOUR, LUNA_FEED, ROUNDS, STEAM_DLC_FEED, STEAM_FEED, dueRounds, loadState, merge, parseEpic, parseGamerPower, parseLuna, parseSteam, safeOpenUrl, storeName, timeLeft, titleOf, VERSION, waiting,
 } from './lib.js';
 
-const VERSION = chrome.runtime.getManifest().version;
 const set = (o) => chrome.storage.local.set(o);
 
 // بدون كوكيز وبدون مُحيل: المتجر ما يعرف مين يسأل.
@@ -22,10 +21,11 @@ let running = null;
 const check = () => (running ??= runCheck().finally(() => { running = null; }));
 
 async function runCheck() {
-  const [e, g, l] = await Promise.allSettled([
+  const [e, g, l, st] = await Promise.allSettled([
     get(EPIC_FEED).then((t) => parseEpic(JSON.parse(t))),
     get(GP_FEED).then((t) => parseGamerPower(JSON.parse(t))),
-    get(LUNA_FEED).then((t) => parseLuna(t)),
+    get(LUNA_FEED).then((x) => parseLuna(x)),
+    Promise.all([get(STEAM_FEED), get(STEAM_DLC_FEED)]).then(([games, dlc]) => [...parseSteam(games, false), ...parseSteam(dlc, true)]),
   ]);
   const s = await loadState();
   const now = Date.now();
@@ -33,8 +33,9 @@ async function runCheck() {
   const epic = e.status === 'fulfilled' ? { ...e.value, at: now, failed: false } : { ...s.epic, failed: true };
   const gp = g.status === 'fulfilled' ? { list: g.value, at: now, failed: false } : { ...s.gp, failed: true };
   const luna = l.status === 'fulfilled' ? { list: l.value, at: now, failed: false } : { ...s.luna, failed: true };
-  const games = merge(epic.current, gp.list, luna.list);
-  await set({ epic, gp, luna, games, version: VERSION, ...(!s.i18n && { i18n: true, settings: s.settings }) }); // يثبّت اللغة أول مرة
+  const steam = st.status === 'fulfilled' ? { list: st.value, at: now, failed: false } : { ...s.steam, failed: true };
+  const games = merge(epic.current, gp.list, luna.list, steam.list);
+  await set({ epic, gp, luna, steam, games, version: VERSION, ...(!s.i18n && { i18n: true, settings: s.settings }) }); // يثبّت اللغة أول مرة
   await announce();
   await schedule();
   return true;
@@ -137,4 +138,9 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 });
 
 // بعد تحديث الكود، القائمة المحفوظة تكون من النسخة القديمة، فنفحص من جديد.
-chrome.storage.local.get('version').then(({ version }) => { if (version !== VERSION) check(); });
+chrome.storage.local.get(['version', 'reopen']).then(async ({ version, reopen }) => {
+  if (version !== VERSION) check();
+  if (!reopen) return;
+  await chrome.storage.local.remove('reopen');
+  await chrome.action.openPopup?.().catch(() => null); // النافذة انقفلت مع إعادة التشغيل، فنفتحها لك
+});

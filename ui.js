@@ -1,6 +1,10 @@
 import { code, t } from './i18n.js';
 import { safeImageUrl, storeName, timeLeft } from './lib.js';
 
+// مربع التركيز يطلع للي يتنقل بالكيبورد بس، وما يضايق اللي يستخدم الماوس.
+addEventListener('keydown', (e) => { if (/^(Tab|Arrow)/.test(e.key)) document.documentElement.dataset.keys = ''; }, true); // مو أي زر، لأن اختصار تصوير الشاشة كان يطلّعه
+addEventListener('pointerdown', () => { delete document.documentElement.dataset.keys; }, true);
+
 export const $ = (s, root = document) => root.querySelector(s);
 
 // كل النصوص تنحط كنص عادي، ما فيه HTML يجي من برا أبدًا.

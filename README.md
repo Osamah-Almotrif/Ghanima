@@ -17,7 +17,8 @@
 - **Alerts you** when a new free game drops, and reminds you before Epic and Luna offers end.
 - **Click any game** to see it bigger, with its picture and details.
 - **Go one by one:** a side panel next to the store page takes you from one game to the next.
-- **Got it / Hide:** removes a game from the list. You can put it back from settings.
+- **Got it / Hide:** removes a game from the list, with an undo button. Games you finished stay in a list at the bottom while their offer is on, so you can put one back.
+- **No guessing:** settings show how many games each store has right now, and the list tells you what your settings are hiding.
 - **Filters:** lowest original price, and whether to show add-ons (DLC).
 - **Adds up** the original price of the games you got.
 - **English and Arabic:** starts in your browser's language. Change it at the top of settings.
@@ -32,7 +33,9 @@ It never presses the store's button for you. Make sure the price is zero before 
 4. Click **Load unpacked** and choose the folder that has `manifest.json` directly inside it, usually `Ghanima-main`. If you see "Manifest file is missing", open the folder and choose the one inside.
 5. Pin the icon from the extensions button 🧩. The shortcut is <kbd>Alt</kbd> + <kbd>G</kbd>.
 
-After any change to the code, click the reload button ⟳ on the Ghanima card in the extensions page.
+**To update:** download the ZIP again and replace the files in the same folder, then open Ghanima. It restarts itself and keeps your settings and lists.
+
+If you edit the code yourself, click the reload button ⟳ on the Ghanima card in the extensions page.
 
 ## Stores
 
@@ -40,7 +43,7 @@ After any change to the code, click the reload button ⟳ on the Ghanima card in
 |---|---|---|
 | Epic Games | ✅ | Weekly and daily offers from Epic's own list |
 | Amazon Luna | ✅ | Needs an Amazon Prime subscription |
-| Steam | ✅ | |
+| Steam | ✅ | Checked in two sources. Often has add-ons only |
 | GOG | ✅ | |
 | Ubisoft | ✅ | |
 | EA | ✅ | |
@@ -58,9 +61,9 @@ The lists are global, so some games may not be available in your country. The Ep
 - Your settings and game list stay in your browser.
 - It reads three sources, and `manifest.json` blocks connections to anything else:
   - Epic's official list
-  - [LootScraper](https://github.com/eikowagenknecht/lootscraper) for Luna games
+  - [LootScraper](https://github.com/eikowagenknecht/lootscraper) for Luna and part of Steam
   - [GamerPower](https://www.gamerpower.com/) for the other stores
-- Game pictures load from Epic, Amazon, and GamerPower servers.
+- Game pictures load from Epic, Amazon, Steam, and GamerPower servers.
 - It only opens official store links. The one exception is the "Can't find it?" button, which goes through GamerPower and then sends you to the store. Check the address before you sign in.
 
 ## Add a language

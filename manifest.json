@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_name__",
   "description": "__MSG_description__",
-  "version": "2.2.1",
+  "version": "2.3.1",
   "minimum_chrome_version": "120",
   "permissions": [
     "alarms",
@@ -35,7 +35,7 @@
     "128": "icons/128.png"
   },
   "content_security_policy": {
-    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://cdn1.epicgames.com https://cdn2.unrealengine.com https://www.gamerpower.com https://m.media-amazon.com; connect-src https://store-site-backend-static.ak.epicgames.com https://www.gamerpower.com https://feed.eikowagenknecht.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://cdn1.epicgames.com https://cdn2.unrealengine.com https://www.gamerpower.com https://m.media-amazon.com https://shared.fastly.steamstatic.com https://shared.akamai.steamstatic.com; connect-src https://store-site-backend-static.ak.epicgames.com https://www.gamerpower.com https://feed.eikowagenknecht.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   },
   "side_panel": {
     "default_path": "panel.html"
