@@ -6,6 +6,10 @@
 
 <p align="center">A browser extension that alerts you to free games and opens their official store page, so you can get them yourself.</p>
 
+<p align="center"><a href="https://chromewebstore.google.com/detail/ncolcdjlcmiknjmhgmpjjaplicibokjn"><img src="docs/install.png" width="411" alt="Install from the Chrome Web Store"></a></p>
+
+<p align="center">Free. Works in Chrome and Edge, and updates itself.</p>
+
 <p align="center">
   <img src="docs/popup.png" width="340" alt="The Ghanima popup, listing free games and when each one ends">
   &nbsp;
@@ -27,15 +31,27 @@ It never presses the store's button for you. Make sure the price is zero before 
 
 ## Install
 
+1. Open [Ghanima on the Chrome Web Store](https://chromewebstore.google.com/detail/ncolcdjlcmiknjmhgmpjjaplicibokjn).
+2. In Chrome, click **Add to Chrome**. In Edge, click **Get extension** at the top of the page.
+3. Pin the icon from the extensions button 🧩. The shortcut is <kbd>Alt</kbd> + <kbd>G</kbd>.
+
+New versions reach you by themselves.
+
+**Installed it from the ZIP before?** Install it from the store, then remove the old one so you don't get every alert twice. Your settings and lists don't move over.
+
+<details>
+<summary><b>Install by hand</b>, if you want to edit the code</summary>
+
 1. [Download the ZIP](https://github.com/Osamah-Almotrif/Ghanima/archive/refs/heads/main.zip) and extract it to a permanent folder. The browser runs the extension from there, so don't move or delete it later.
 2. Open `edge://extensions` in Edge, or `chrome://extensions` in Chrome.
 3. Turn on **Developer mode** and leave it on.
 4. Click **Load unpacked** and choose the folder that has `manifest.json` directly inside it, usually `Ghanima-main`. If you see "Manifest file is missing", open the folder and choose the one inside.
-5. Pin the icon from the extensions button 🧩. The shortcut is <kbd>Alt</kbd> + <kbd>G</kbd>.
 
 **To update:** download the ZIP again and replace the files in the same folder, then open Ghanima. It restarts itself and keeps your settings and lists.
 
-If you edit the code yourself, click the reload button ⟳ on the Ghanima card in the extensions page.
+After you edit the code, click the reload button ⟳ on the Ghanima card in the extensions page.
+
+</details>
 
 ## Stores
 
@@ -53,7 +69,7 @@ If you edit the code yourself, click the reload button ⟳ on the Ghanima card i
 | itch.io | Off | |
 | IndieGala | Off | Told users about a security incident in October 2026 |
 
-The lists are global, so some games may not be available in your country. The Epic list is set to Saudi Arabia. If you live elsewhere, change `country=SA` on the `EPIC_FEED` line in `lib.js`.
+The lists are global, so some games may not be available in your country. The Epic list is set to Saudi Arabia. To use another country, install it by hand and change `country=SA` on the `EPIC_FEED` line in `lib.js`.
 
 ## Privacy
 

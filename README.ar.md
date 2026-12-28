@@ -8,6 +8,10 @@
 
 <p align="center">إضافة متصفح تنبهك على الألعاب المجانية، وتفتح لك صفحتها الرسمية عشان تاخذها بنفسك.</p>
 
+<p align="center"><a href="https://chromewebstore.google.com/detail/ncolcdjlcmiknjmhgmpjjaplicibokjn"><img src="docs/install.ar.png" width="272" alt="ركّبها من متجر Chrome"></a></p>
+
+<p align="center">مجانية، وتشتغل على Chrome وEdge، وتتحدّث لحالها.</p>
+
 <p align="center">
   <img src="docs/popup.ar.png" width="340" alt="نافذة غنيمة وفيها الألعاب المجانية ووقت نهاية كل لعبة">
   &nbsp;
@@ -29,15 +33,27 @@
 
 ## التركيب
 
+1. افتح [صفحة غنيمة في متجر Chrome](https://chromewebstore.google.com/detail/ncolcdjlcmiknjmhgmpjjaplicibokjn).
+2. في Chrome اضغط **الإضافة إلى Chrome**، وفي Edge اضغط **Get extension** فوق الصفحة.
+3. ثبّت الأيقونة من زر الإضافات 🧩. الاختصار <kbd>Alt</kbd> + <kbd>G</kbd>.
+
+والتحديثات توصلك لحالها.
+
+**مركّبها من ملف ZIP من قبل؟** ركّب نسخة المتجر، ثم احذف القديمة عشان ما يجيك كل تنبيه مرتين. إعداداتك وقوائمك ما تنتقل.
+
+<details>
+<summary><b>التركيب اليدوي</b>، لو تبي تعدّل على الكود</summary>
+
 1. [نزّل ملف ZIP](https://github.com/Osamah-Almotrif/Ghanima/archive/refs/heads/main.zip) وفك الضغط عنه في مجلد ثابت. المتصفح يشغّل الإضافة منه، فلا تنقله ولا تحذفه بعدين.
 2. افتح <code>edge://extensions</code> في Edge، أو <code>chrome://extensions</code> في Chrome.
 3. شغّل **Developer mode** وخلّه شغّال.
 4. اضغط **Load unpacked** واختر المجلد اللي فيه ملف <code>manifest.json</code> مباشرة، وغالبًا اسمه <code>Ghanima-main</code>. لو طلع لك Manifest file is missing، ادخل المجلد واختر اللي داخله.
-5. ثبّت الأيقونة من زر الإضافات 🧩. الاختصار <kbd>Alt</kbd> + <kbd>G</kbd>.
 
 **للتحديث:** نزّل ملف ZIP من جديد وبدّل الملفات في نفس المجلد، ثم افتح غنيمة. تعيد تشغيل نفسها، وتبقى إعداداتك وقوائمك.
 
-لو عدّلت الكود بنفسك، اضغط زر إعادة التحميل ⟳ على بطاقة غنيمة في صفحة الإضافات.
+بعد ما تعدّل الكود، اضغط زر إعادة التحميل ⟳ على بطاقة غنيمة في صفحة الإضافات.
+
+</details>
 
 ## المتاجر
 
@@ -55,7 +71,7 @@
 | itch.io | مطفي | |
 | IndieGala | مطفي | أعلن عن اختراق صار في أكتوبر 2026 |
 
-القوائم عالمية، فبعض الألعاب ممكن ما تكون متاحة في بلدك. قائمة Epic مضبوطة على السعودية، ولو أنت في بلد ثاني غيّر <code>country=SA</code> في سطر <code>EPIC_FEED</code> داخل <code>lib.js</code>.
+القوائم عالمية، فبعض الألعاب ممكن ما تكون متاحة في بلدك. قائمة Epic مضبوطة على السعودية، ولو تبي بلد ثاني ركّبها يدوي وغيّر <code>country=SA</code> في سطر <code>EPIC_FEED</code> داخل <code>lib.js</code>.
 
 ## الخصوصية
 
