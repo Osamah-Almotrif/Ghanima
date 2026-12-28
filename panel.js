@@ -1,6 +1,6 @@
 // اللوحة الجانبية: تفتح صفحة كل لعبة في نفس التبويب، وأنت تضغط زر المتجر.
 import { t } from './i18n.js';
-import { loadState, mark, safeDirectUrl, safeOpenUrl, saved, storeName, titleOf, waiting, worthText } from './lib.js';
+import { loadState, mark, opensHome, safeOpenUrl, saved, storeName, titleOf, waiting, worthText } from './lib.js';
 import { $, art, el, endText, fuse, join, storeText, translatePage } from './ui.js';
 
 const mine = (await chrome.windows.getCurrent()).id;
@@ -74,8 +74,7 @@ async function render() {
   $('#stage').replaceChildren(el('article', { className: 'first' }, art(g), fuse(g),
     el('h3', {}, el('bdi', { textContent: titleOf(g) })),
     el('p', { className: 'meta', textContent: join(storeText(g), worthText(g), !g.exact && endText(g)) }),
-    el('p', { className: 'how', textContent: g.store === 'luna' ? t.howLuna(g.via) : search ? t.howSearch(storeName(g.store)) : t.howPage }),
-    safeDirectUrl(g.direct) && el('button', { className: 'direct', textContent: t.direct, on: { click: () => show(safeDirectUrl(g.direct), tour) } }),
+    el('p', { className: 'how', textContent: g.store === 'luna' ? t.howLuna(g.via) : search ? t.howSearch(storeName(g.store)) : opensHome(g.store) ? t.howHome(storeName(g.store)) : t.howPage }),
     el('div', { className: 'do stack' },
       el('button', { className: 'go', textContent: t.gotNext, on: { click: () => step('claimed') } }),
       el('button', { className: 'got', textContent: t.later, on: { click: () => step(null) } }),

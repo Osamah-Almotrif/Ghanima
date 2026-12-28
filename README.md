@@ -64,7 +64,7 @@ The lists are global, so some games may not be available in your country. The Ep
   - [LootScraper](https://github.com/eikowagenknecht/lootscraper) for Luna and part of Steam
   - [GamerPower](https://www.gamerpower.com/) for the other stores
 - Game pictures load from Epic, Amazon, Steam, and GamerPower servers.
-- It only opens official store links. The one exception is the "Can't find it?" button, which goes through GamerPower and then sends you to the store. Check the address before you sign in.
+- It only opens official store sites. Every link is built on the store's official domain or checked against it.
 
 ## Add a language
 

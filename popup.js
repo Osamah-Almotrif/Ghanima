@@ -1,6 +1,6 @@
 import { LANGS, t } from './i18n.js';
 import {
-  ROUNDS, STORES, daysSince, doneRound, dueRounds, loadState, mark, overview, safeDirectUrl, safeOpenUrl, saveSettings, saved, storeName, timeLeft, titleOf, VERSION, waiting, worthText,
+  ROUNDS, STORES, daysSince, doneRound, dueRounds, loadState, mark, overview, safeOpenUrl, saveSettings, saved, storeName, timeLeft, titleOf, VERSION, waiting, worthText,
 } from './lib.js';
 import { $, art, el, endText, fuse, join, storeText, translatePage, urgent, when } from './ui.js';
 
@@ -14,8 +14,8 @@ if (chrome.runtime.getManifest().version !== VERSION && (await chrome.storage.lo
 }
 const myWindow = (await chrome.windows.getCurrent()).id; // لازم يكون جاهز قبل ضغطة اللوحة
 
-async function openGame(g, direct = false) {
-  const url = direct ? safeDirectUrl(g.direct) : safeOpenUrl(g.url);
+async function openGame(g) {
+  const url = safeOpenUrl(g.url);
   if (!url) return;
   const { opened } = await loadState();
   await set({ opened: { ...opened, [g.key]: Date.now() } }); // قبل التبويب، لأن النافذة تنقفل معه
@@ -153,8 +153,7 @@ async function render() {
       el('div', { className: 'answers' },
         el('button', { textContent: t.got, on: { click: () => finish(g, 'claimed') } }),
         el('button', { textContent: t.notYet, on: { click: act(() => mark(g, null)) } }),
-        el('button', { textContent: t.nope, on: { click: () => finish(g, 'ignored') } }))),
-    safeDirectUrl(g.direct) && el('button', { className: 'direct', textContent: t.direct, on: { click: () => openGame(g, true) } }))));
+        el('button', { textContent: t.nope, on: { click: () => finish(g, 'ignored') } }))))));
 
   renderList(list);
   if (!list.length && (epic.at || gp.at)) {
@@ -228,7 +227,6 @@ function renderSettings(s, seen) {
   options('minWorth', [0, 5, 10, 20].map((n) => [n, n ? t.dollars(n) : t.anyPrice]));
   options('remindHours', Object.entries(t.remind));
   options('everyHours', Object.entries(t.every));
-  document.querySelectorAll('.note span').forEach((n, i) => { n.textContent = t.note[i]; });
   $('#stores').replaceChildren(...Object.keys(STORES).map((id) => check('stores', id, storeName(id), s.games.length ? storeHint(seen.stores[id]) : null, s.settings.stores[id])));
   $('#roundOpts').replaceChildren(...Object.keys(ROUNDS).map((id) => check('rounds', id, join(t.rounds[id].name, t.rounds[id].every), t.rounds[id].needs, s.settings.rounds[id])));
   for (const id of ['dlc', 'notifyNew']) $(`#${id}`).checked = s.settings[id];

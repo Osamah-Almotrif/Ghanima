@@ -1,7 +1,7 @@
 // غنيمة: جلب القوائم وتنظيفها. ما فيه أي كود يلمس حساباتك.
 import { browserLang, setLang, t } from './i18n.js';
 
-export const VERSION = '2.3.1'; // نفس رقم manifest.json
+export const VERSION = '2.3.2'; // نفس رقم manifest.json
 
 export const EPIC_FEED =
   'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ar&country=SA&allowCountries=SA';
@@ -58,8 +58,6 @@ function httpsOn(url, hosts) {
   }
 }
 export const safeOpenUrl = (url) => httpsOn(url, OPEN_HOSTS);
-// رابط العرض في GamerPower يحوّلك لصفحة اللعبة نفسها. ما ينفتح إلا لو طلبته أنت.
-export const safeDirectUrl = (url) => (/^https:\/\/www\.gamerpower\.com\/open\/[a-z0-9-]+$/i.test(url ?? '') ? url : null);
 export const safeImageUrl = (url) => httpsOn(url, IMAGE_HOSTS);
 
 const clean = (s, max = 120) =>
@@ -68,6 +66,7 @@ const clean = (s, max = 120) =>
 export const keyOf = (store, title) =>
   `${store}:${clean(title).toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '')}`;
 
+// قائمة GamerPower مرجع للأسماء بس. الرابط نركّبه نحن على موقع المتجر الرسمي.
 function storeLink(store, title) {
   const q = encodeURIComponent(title);
   return {
@@ -77,12 +76,14 @@ function storeLink(store, title) {
     itch: `https://itch.io/search?q=${q}`,
     indiegala: 'https://freebies.indiegala.com/',
     mobile: 'https://store.epicgames.com/mobile',
-    ubisoft: 'https://store.ubisoft.com/',
+    ubisoft: `https://store.ubisoft.com/us/search?q=${q}`,
     ea: 'https://www.ea.com/games',
     xbox: `https://www.xbox.com/search?q=${q}`,
-    stove: 'https://store.onstove.com/',
+    stove: `https://store.onstove.com/en/store/search?q=${q}`,
   }[store];
 }
+// متاجر زر الأخذ فيها يكون في صفحة عامة، مو في صفحة اللعبة.
+export const opensHome = (store) => ['gog', 'ea', 'indiegala', 'mobile'].includes(store);
 
 /* ---------- Epic: القائمة الرسمية ---------- */
 
@@ -182,7 +183,7 @@ export function parseGamerPower(json, now = Date.now()) {
     const usd = /^\$(\d+(?:\.\d+)?)$/.exec(g.worth ?? '')?.[1];
     out.push({
       key: keyOf(store, title), store, title, mystery: false, dlc: g.type === 'DLC',
-      url: storeLink(store, title), direct: safeDirectUrl(g.open_giveaway_url), image: safeImageUrl(g.image) ?? safeImageUrl(g.thumbnail),
+      url: storeLink(store, title), image: safeImageUrl(g.image) ?? safeImageUrl(g.thumbnail),
       worth: usd ? `$${usd}` : null, usd: usd ? Number(usd) : null,
       start: null, end, exact: false,
     });
