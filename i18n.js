@@ -35,7 +35,7 @@ export const LANGS = {
     problem: (names) => `ما وصلت لقائمة ${names}. تأكد من النت واضغط تحديث.`,
     open: 'افتحها', openInStore: 'افتحها في المتجر', openLabel: (g, s) => `افتح ${g} في ${s}`,
     got: 'أخذتها', gotLabel: (g) => `أخذت ${g}`, nope: 'ما أبيها', nopeLabel: (g) => `ما أبي ${g}`,
-    expand: 'كبّرها', collapse: 'صغّرها',
+    expand: 'كبّرها', collapse: 'صغّرها', copy: 'انسخ الاسم', copied: 'انتسخ',
     didYou: ['أخذت ', '؟'], notYet: 'توني',
     emptyTitle: 'ما بقى شي', emptyOn: 'بيجيك تنبيه أول ما تنزل لعبة مجانية.', emptyOff: 'فعّل التنبيهات من الإعدادات عشان ما يفوتك الجاي.',
     emptyDone: (n) => `خلّصت ${n} عرضها للحين شغال. لو ضغطت على شي بالغلط، رجّعه من تحت.`, noneTitle: 'متاجرك فاضية الحين',
@@ -58,10 +58,10 @@ export const LANGS = {
     note: 'ما عندها صلاحية على حساباتك ولا على المواقع اللي تتصفحها، وما تفتح لك إلا مواقع المتاجر الرسمية. عروض Epic الأسبوعية من Epic نفسها، وأسماء بقية الألعاب من قوائم GamerPower.com وLootScraper العامة. القوائم ما تعرف وش المتاح في بلدك، فبعضها ممكن ما ينفتح لك.',
 
     ratings: { some: 'فيها مشاهد غير لائقة', unknown: 'ما لقينا لها تصنيف' },
-    heldTitle: (n) => `مخفية بسبب محتواها (${n})`, heldNote: 'مصنّفة إن فيها بعض المشاهد غير اللائقة.', showIt: 'اعرضها',
+    heldTitle: (n) => `مخفية بسبب محتواها (${n})`, heldNote: 'مصنّفة إن فيها بعض المشاهد غير اللائقة.', showIt: 'اعرضها', seePicture: 'اعرض الصورة',
     unchecked: 'ما قدرت أفحص محتوى بعض الألعاب، فصورها مخفية.',
     noticeTitle: 'قبل ما تبدأ', agree: 'فهمت، كمّل',
-    filterNote: 'غنيمة تخفي الألعاب الإباحية وغير اللائقة، وما تطلّع صورة إلا للعبة انفحصت. الفحص يعتمد على تصنيف Steam، وممكن يفوته شي.',
+    filterNote: 'غنيمة تخفي الألعاب الإباحية وغير اللائقة، وتخفي صورة أي لعبة ما لها تصنيف لين تطلبها بنفسك. الفحص يعتمد على تصنيف Steam، وممكن يفوته شي.',
     duty: 'اللي تفتحه وتاخذه وتلعبه على مسؤوليتك أنت، والمطوّر بريء من أي استخدام لها في شي محرّم أو مخالف. اللهم قد بلّغت.',
     fullCopy: 'نسخة محلية: تطلّع كل الألعاب بدون فلتر.',
 
@@ -102,7 +102,7 @@ export const LANGS = {
     problem: (names) => `Couldn't reach the ${names} list. Check your connection and refresh.`,
     open: 'Open', openInStore: 'Open in store', openLabel: (g, s) => `Open ${g} on ${s}`,
     got: 'Got it', gotLabel: (g) => `I got ${g}`, nope: 'Hide', nopeLabel: (g) => `Hide ${g}`,
-    expand: 'Show bigger', collapse: 'Show smaller',
+    expand: 'Show bigger', collapse: 'Show smaller', copy: 'Copy name', copied: 'Copied',
     didYou: ['Did you get ', '?'], notYet: 'Not yet',
     emptyTitle: 'All caught up', emptyOn: "You'll get an alert when a new free game drops.", emptyOff: "Turn on alerts in settings so you don't miss the next one.",
     emptyDone: (n) => `You finished ${n} still on offer. Pressed one by mistake? Put it back below.`, noneTitle: 'Your stores are empty right now',
@@ -125,10 +125,10 @@ export const LANGS = {
     note: "Ghanima has no access to your accounts or the sites you visit, and it only opens official store sites. Weekly Epic offers come from Epic itself, and the other game names from the public GamerPower.com and LootScraper lists. The lists don't know what's available in your country, so some games may not open for you.",
 
     ratings: { some: 'Has some sexual or nude scenes', unknown: 'No content rating found' },
-    heldTitle: (n) => `Hidden for their content (${n})`, heldNote: 'Rated as having some nudity or sexual content.', showIt: 'Show',
+    heldTitle: (n) => `Hidden for their content (${n})`, heldNote: 'Rated as having some nudity or sexual content.', showIt: 'Show', seePicture: 'Show picture',
     unchecked: "Couldn't check some games, so their pictures are hidden.",
     noticeTitle: 'Before you start', agree: 'Got it, continue',
-    filterNote: 'Ghanima hides games with sexual or inappropriate content, and only shows pictures of games it has checked. The check relies on Steam ratings and can miss things.',
+    filterNote: 'Ghanima hides games with sexual or inappropriate content, and hides the picture of any unrated game until you ask for it. The check relies on Steam ratings and can miss things.',
     duty: 'What you open, get, and play is your own responsibility. The developer is not responsible for how you use Ghanima.',
     fullCopy: 'Local copy: shows every game, with no filter.',
 

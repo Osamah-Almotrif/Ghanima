@@ -1,5 +1,5 @@
 import { code, t } from './i18n.js';
-import { safeImageUrl, storeName, timeLeft } from './lib.js';
+import { safeImageUrl, storeName, timeLeft, titleOf } from './lib.js';
 
 // مربع التركيز يطلع للي يتنقل بالكيبورد بس، وما يضايق اللي يستخدم الماوس.
 addEventListener('keydown', (e) => { if (/^(Tab|Arrow)/.test(e.key)) document.documentElement.dataset.keys = ''; }, true); // مو أي زر، لأن اختصار تصوير الشاشة كان يطلّعه
@@ -46,16 +46,42 @@ export function translatePage() {
   document.body.classList.add('ready');
 }
 
+// اسم اللعبة كنص تقدر تحدده، وجنبه زر ينسخه
+export function copyName(g) {
+  const name = el('span', { className: 'name' }, el('bdi', { textContent: titleOf(g) }));
+  if (g.mystery) return [name];
+  const said = el('span', { role: 'status' });
+  const button = el('button', { className: 'copy', title: t.copy, ariaLabel: `${t.copy}: ${titleOf(g)}`, on: { click: async () => {
+    try {
+      await navigator.clipboard.writeText(titleOf(g));
+    } catch { // المتصفح منع النسخ؟ نحدد لك الاسم وتنسخه بنفسك
+      getSelection().selectAllChildren(name.firstChild);
+      return;
+    }
+    button.classList.add('ok');
+    said.textContent = t.copied;
+    said.style.opacity = said.scrollWidth > said.clientWidth ? 0 : 1; // الاسم طويل وما فيه مكان؟ تكفي علامة الصح
+    clearTimeout(button.timer);
+    button.timer = setTimeout(() => { button.classList.remove('ok'); said.textContent = ''; }, 1600);
+  } } }, el('i'));
+  return [name, button, said];
+}
+
 export const ratingText = (g) => t.ratings[g.rating] ?? '';
 
-export function art(g) {
+const asked = new Set(); // صور ألعاب بدون تصنيف وطلبتها بنفسك، لين تقفل النافذة
+
+export function art(g, big) {
   const box = el('div', { className: 'art' });
-  if (g.rating && g.rating !== 'clean') { // ما تطلع صورة إلا للي انفحصت وطلعت نظيفة
-    box.append(el('div', { className: 'off' }, el('i'), el('span', { textContent: ratingText(g) })));
+  const src = safeImageUrl(g.image);
+  const picture = () => src && el('img', { src, alt: '', decoding: 'sync', on: { error: (e) => e.target.remove() } });
+  if (!g.rating || g.rating === 'clean' || asked.has(g.key)) {
+    box.append(picture() ?? '');
     return box;
   }
-  const src = safeImageUrl(g.image);
-  if (src) box.append(el('img', { src, alt: '', on: { error: (e) => e.target.remove() } }));
+  // ما انفحصت أو فيها مشاهد؟ صورتها مخفية. وزر العرض للي بدون تصنيف بس.
+  box.append(el('div', { className: 'off' }, el('i'), el('span', { textContent: ratingText(g) }),
+    big && src && g.rating === 'unknown' && el('button', { className: 'see', textContent: t.seePicture, on: { click: () => { asked.add(g.key); box.replaceChildren(picture()); } } })));
   return box;
 }
 

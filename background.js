@@ -29,6 +29,7 @@ async function runCheck() {
     Promise.all([get(STEAM_FEED), get(STEAM_DLC_FEED)]).then(([games, dlc]) => [...parseSteam(games, false), ...parseSteam(dlc, true)]),
   ]);
   const s = await loadState();
+  if (!s.i18n) await set({ i18n: true, settings: s.settings }); // يثبّت لغة المتصفح أول مرة، وقبل الفحص الطويل عشان ما يمسح لغة اخترتها وهو شغال
   const now = Date.now();
   // لو مصدر ما رد، نخلي آخر قائمة منه بدل ما نفضّيها.
   const epic = e.status === 'fulfilled' ? { ...e.value, at: now, failed: false } : { ...s.epic, failed: true };
@@ -39,7 +40,7 @@ async function runCheck() {
   // تنفحص قبل ما تنحفظ، عشان ما تطلع لعبة أو يجي تنبيه قبل الفلتر.
   const full = await isLocal();
   const filter = full ? {} : await rateAll([...games, ...epic.upcoming].filter((x) => !x.mystery).map((x) => x.title), s.filter, get);
-  await set({ epic, gp, luna, steam, games, filter, full, version: VERSION, ...(!s.i18n && { i18n: true, settings: s.settings }) }); // يثبّت اللغة أول مرة
+  await set({ epic, gp, luna, steam, games, filter, full, version: VERSION });
   await announce();
   await schedule();
   return true;

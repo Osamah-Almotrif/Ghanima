@@ -19,13 +19,13 @@
 ## What it does
 
 - **Alerts you** when a new free game drops, and reminds you before Epic and Luna offers end.
-- **Click any game** to see it bigger, with its picture and details.
+- **Click any game** to see it bigger, with its picture and details, and a button that copies its name.
 - **Go one by one:** a side panel next to the store page takes you from one game to the next.
 - **Got it / Hide:** removes a game from the list, with an undo button. Games you finished stay in a list at the bottom while their offer is on, so you can put one back.
 - **No guessing:** settings show how many games each store has right now, and the list tells you what your settings are hiding.
 - **Filters:** lowest original price, and whether to show add-ons (DLC).
 - **Adds up** the original price of the games you got.
-- **English and Arabic:** starts in your browser's language. Change it at the top of settings.
+- **English and Arabic:** asks which one you prefer the first time. Change it later at the top of settings.
 
 It never presses the store's button for you. Make sure the price is zero before you get any game.
 
@@ -37,7 +37,7 @@ Ghanima checks each game's content rating on Steam before showing it:
 |---|---|
 | Sexual game | Never shown, not in the list and not in alerts |
 | Has some nudity or sexual scenes | Listed by name only, without a picture, in a "Hidden for their content" section |
-| No rating found | Shown without its picture, with a note |
+| No rating found | Shown with its picture hidden, and a button to show it |
 | None of these | Shown as usual |
 
 The filter can miss things, because it depends on what each developer declared on Steam. To correct it, [`filter.txt`](filter.txt) is a manual list of games to block or allow. Changes there reach everyone without an update. If something slips through, [open an issue](https://github.com/Osamah-Almotrif/Ghanima/issues).

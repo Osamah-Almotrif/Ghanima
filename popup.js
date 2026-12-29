@@ -2,7 +2,7 @@ import { LANGS, t } from './i18n.js';
 import {
   ROUNDS, STORES, daysSince, doneRound, dueRounds, loadState, mark, overview, safeOpenUrl, saveSettings, saved, showAnyway, storeName, timeLeft, titleOf, VERSION, waiting, worthText,
 } from './lib.js';
-import { $, art, el, endText, fuse, join, ratingText, storeText, translatePage, urgent, when } from './ui.js';
+import { $, art, copyName, el, endText, fuse, join, ratingText, storeText, translatePage, urgent, when } from './ui.js';
 
 const set = (o) => chrome.storage.local.set(o);
 
@@ -26,11 +26,14 @@ const act = (fn) => async () => { await fn(); await render(); };
 
 // كل ضغطة "أخذتها" أو "ما أبيها" لها تراجع، لأن الضغط بالغلط سهل.
 let undo = null;
-async function finish(g, as) {
+async function finish(g, as, big) {
   await mark(g, as);
   undo = { g, until: Date.now() + 8000 };
   setTimeout(renderUndo, 8100);
-  await render();
+  await smooth(async () => {
+    await render();
+    if (big) $('.first')?.scrollIntoView({ block: 'nearest' }); // اللي بعدها تطلع كاملة قدامك
+  });
 }
 function renderUndo() {
   const on = undo && Date.now() < undo.until;
@@ -46,10 +49,7 @@ $('#undo button').addEventListener('click', async () => {
 
 function buttons(g, big) {
   const name = titleOf(g);
-  const done = (as) => async () => {
-    await finish(g, as);
-    if (big) $('.first')?.scrollIntoView({ block: 'nearest' }); // اللي بعدها تطلع كاملة قدامك
-  };
+  const done = (as) => () => finish(g, as, big);
   return el('div', { className: 'do' },
     el('button', { className: 'go', textContent: big ? t.openInStore : t.open, ariaLabel: t.openLabel(name, storeName(g.store)), on: { click: () => openGame(g) } }),
     el('button', { className: 'got', textContent: t.got, ariaLabel: t.gotLabel(name), on: { click: done('claimed') } }),
@@ -74,30 +74,64 @@ function openKey(list) {
 
 const cardOf = (key) => [...document.querySelectorAll('#list article')].find((n) => n.dataset.key === key);
 
-async function toggle(g, isOpen) {
+// نفس الاسم للبطاقة والصورة قبل وبعد، عشان المتصفح يعرف وش تحوّل لوش. واللي بعيد عن عينك ما نحرّكه، عشان تبدأ الحركة فورًا.
+function track() {
+  for (const card of document.querySelectorAll('#list article')) {
+    const { top, bottom } = card.getBoundingClientRect();
+    const near = bottom > -200 && top < innerHeight + 200;
+    card.style.viewTransitionName = near ? CSS.escape(`card-${card.dataset.key}`) : '';
+    $('.art', card).style.viewTransitionName = near ? CSS.escape(`art-${card.dataset.key}`) : '';
+  }
+}
+
+// اللعبة تكبر وتصغر من مكانها والباقي ينزاح معها. واللي مطفّي الحركة في جهازه ما تطلع له.
+let moving = null;
+async function smooth(change) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+  track();
+  const move = document.startViewTransition(async () => { await change(); track(); });
+  moving = move;
+  move.ready.catch(() => {}); // انقطعت قبل ما تبدأ، والقائمة تبدّلت على كل حال
+  move.finished.catch(() => {}).then(() => { if (moving === move) moving = null; });
+  return move.updateCallbackDone;
+}
+
+// المتصفح يتجاهل الضغط وقت الحركة. فلو ضغطت وقتها ننهيها فورًا، ونوصّل ضغطتك للزر اللي تحت الماوس.
+let late = false;
+addEventListener('pointerdown', () => { late = Boolean(moving); moving?.skipTransition(); }, true);
+addEventListener('click', (e) => {
+  if (late && !e.target.closest?.('button')) document.elementFromPoint(e.clientX, e.clientY)?.closest('button')?.click();
+  late = false;
+}, true);
+
+const toggle = (g, isOpen) => smooth(async () => {
   const before = cardOf(g.key).getBoundingClientRect().top;
   picked = isOpen ? null : g.key;
   await render();
   const card = cardOf(g.key);
   scrollBy(0, card.getBoundingClientRect().top - before); // اللعبة تبقى تحت إصبعك حتى لو تصغّرت اللي فوقها
   card.scrollIntoView({ block: 'nearest' });
-}
+});
 
 // من سؤال "أخذت؟": تكبر اللعبة في القائمة وتنزل لها
-async function showInList(g) {
+const showInList = (g) => smooth(async () => {
   picked = g.key;
   await render();
   cardOf(g.key)?.scrollIntoView({ block: 'nearest' });
-}
+});
 
+const pick = (g, isOpen, ...kids) => el('button', { className: 'pick', title: isOpen ? t.collapse : t.expand, ariaExpanded: String(isOpen), on: { click: () => toggle(g, isOpen) } }, ...kids);
+
+// في الصغيرة الاسم زر يكبّرها. وفي الكبيرة نص ينحدد وينتسخ، والسهم يصغّرها.
 function heading(g, isOpen, alone) {
-  const name = el('bdi', { textContent: titleOf(g) });
-  if (alone) return el('h3', {}, name);
-  return el('h3', {}, el('button', { className: 'pick', title: isOpen ? t.collapse : t.expand, ariaExpanded: String(isOpen), on: { click: () => toggle(g, isOpen) } }, name));
+  if (!isOpen) return el('h3', {}, pick(g, false, el('bdi', { textContent: titleOf(g) })));
+  const small = !alone && pick(g, true);
+  if (small) small.ariaLabel = `${t.collapse}: ${titleOf(g)}`;
+  return el('h3', {}, ...copyName(g), small);
 }
 
 function big(g, alone) {
-  const n = el('article', { className: 'first' }, art(g), fuse(g), heading(g, true, alone),
+  const n = el('article', { className: 'first' }, art(g, true), fuse(g), heading(g, true, alone),
     el('p', { className: 'meta', textContent: join(storeText(g), worthText(g), !g.exact && endText(g)) }), buttons(g, true));
   n.dataset.key = g.key;
   return n;
@@ -127,7 +161,10 @@ const lastRound = (at) => (at ? t.lastChecked(daysSince(at)) : t.neverChecked);
 async function render() {
   const s = await loadState();
   translatePage();
-  $('#notice').hidden = s.agreed;
+  // أول مرة: اللغة، ثم إخلاء المسؤولية بلغته، ثم القائمة
+  document.body.classList.toggle('start', !s.agreed);
+  $('#pickLang').hidden = s.agreed || s.pickedLang;
+  $('#notice').hidden = s.agreed || !s.pickedLang;
   $('#all').hidden = !s.agreed;
   const list = waiting(s);
   const seen = overview(s);
@@ -252,6 +289,11 @@ for (const id of ['dlc', 'notifyNew']) $(`#${id}`).addEventListener('change', (e
 for (const id of ['minWorth', 'remindHours', 'everyHours']) $(`#${id}`).addEventListener('change', (e) => save((x) => { x[id] = Number(e.target.value); }));
 $('#lang').addEventListener('change', (e) => save((x) => { x.lang = e.target.value; }));
 
+$('#pickLang div').append(...Object.entries(LANGS).map(([id, l]) => el('button', { className: 'go', lang: id, textContent: l.label, on: { click: act(async () => {
+  await saveSettings((x) => { x.lang = id; });
+  await set({ pickedLang: true });
+}) } })));
+$('#backToLang').addEventListener('click', act(() => set({ pickedLang: false })));
 $('#agree').addEventListener('click', act(() => set({ agreed: Date.now() })));
 $('#hiddenBy button').addEventListener('click', () => $('#gear').click());
 $('#gear').addEventListener('click', () => {

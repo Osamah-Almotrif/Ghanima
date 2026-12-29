@@ -56,12 +56,25 @@ h1 { font: 400 30px/1.25 Lalezar, Plex, sans-serif; color: var(--brass); }
 [dir="ltr"] .fuse .over { clip-path: inset(0 calc(100% - var(--left, 0%)) 0 0); }
 .fuse.last i { background: var(--rumman); }
 .fuse.last .over { color: #fff; }
-.first h3 { padding: 10px 16px 0; font: 600 18px/1.4 Plex, sans-serif; }
+.first h3 { display: flex; align-items: flex-start; gap: 6px; padding: 10px 16px 0; font: 600 18px/1.4 Plex, sans-serif; }
+.name { min-width: 0; overflow-wrap: anywhere; cursor: text; }
+.copy { flex: none; width: 26px; height: 26px; border-radius: 4px; color: var(--moss); }
+.copy:hover { background: var(--leaf); color: var(--palm); }
+.copy i { position: relative; display: block; width: 14px; height: 14px; margin: 0 auto; }
+.copy i::before, .copy i::after { content: ""; position: absolute; width: 10px; height: 10px; border: 1.5px solid currentColor; border-radius: 2px; }
+.copy i::before { top: 0; left: 0; border-right-color: transparent; border-bottom-color: transparent; }
+.copy i::after { right: 0; bottom: 0; }
+.copy.ok { color: var(--palm); }
+.copy.ok i::before { display: none; }
+.copy.ok i::after { top: 0; left: 4px; width: 6px; height: 11px; border-width: 0 2px 2px 0; border-radius: 0; rotate: 45deg; }
+.first h3 [role="status"] { flex: 0 9999 auto; min-width: 0; overflow: hidden; font: 600 13px/26px Plex, sans-serif; color: var(--palm); white-space: nowrap; }
 .first .meta { padding: 0 16px; }
 
 /* ما تطلع صورة إلا للي انفحصت */
 .off { width: 100%; height: 100%; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 12px; background: var(--palm-deep); color: #fff; font-weight: 600; text-align: center; }
 .off i { width: 34px; height: 34px; background: url(icons/off.svg) center / contain no-repeat; }
+.off .see { margin-top: 4px; padding: 3px 14px; border: 1.5px solid #e4ede6; border-radius: 5px; font-size: 13px; font-weight: 600; }
+.off .see:hover { background: rgb(255 255 255 / .14); }
 .row .off span, .peek .off span { display: none; }
 .row .off, .peek .off { padding: 0; }
 .row .off i, .peek .off i { width: 24px; height: 24px; }
@@ -70,8 +83,8 @@ p.meta.tag { color: #7a4d00; font-weight: 600; }
 /* العنوان هو الزر اللي يكبّر ويصغّر، والسهم يبيّن إنه ينضغط */
 .pick { padding: 0; font: inherit; text-align: start; }
 .pick::before { content: ""; float: inline-end; width: 9px; height: 9px; margin: 7px 3px 0 10px; border: solid var(--moss); border-width: 0 2px 2px 0; rotate: 45deg; }
-.first .pick { width: 100%; }
-.first .pick::before { margin-top: 11px; rotate: 225deg; }
+.first .pick { flex: none; width: 30px; height: 26px; margin-inline: auto -8px; }
+.first .pick::before { float: none; display: block; margin: 5px auto 0; rotate: 225deg; }
 .row .pick::before { display: none; }
 .row { position: relative; isolation: isolate; }
 .row .pick::after { content: ""; position: absolute; inset: 0; }
@@ -99,9 +112,13 @@ p.meta.tag { color: #7a4d00; font-weight: 600; }
 
 .empty { padding: 34px 28px; text-align: center; }
 .empty h2 { font-size: 26px; }
-#notice { display: grid; gap: 10px; padding: 26px 22px 24px; }
-#notice h2 { font-size: 26px; }
-#notice .go { margin-top: 8px; }
+.first-run { display: grid; gap: 10px; padding: 26px 22px 24px; animation: rise .26s cubic-bezier(.2, 0, 0, 1); }
+.first-run h2 { font-size: 26px; }
+.first-run h2 span { display: block; text-align: center; }
+.first-run .go { width: 100%; padding: 9px; font-size: 16px; margin-top: 8px; }
+#backToLang { justify-self: center; color: var(--moss); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.start #summary, .start .icon { display: none; }
+@keyframes rise { from { opacity: 0; translate: 0 10px; } }
 #foot { position: sticky; z-index: 1; bottom: 0; }
 #undo { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; background: var(--ink); color: #fff; }
 #undo span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -142,4 +159,17 @@ select { padding: 3px 8px; border: 1px solid var(--moss); border-radius: 4px; ba
 #stores { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
 #stores .line { border-top: 0; border-bottom: 1px solid var(--line); }
 .note { font-size: 12.5px; color: var(--moss); }
-@media (prefers-reduced-motion: reduce) { .busy svg { animation: none; opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .busy svg { animation: none; opacity: .5; } .first-run { animation: none; } }
+
+/* حركة التكبير والتصغير */
+body.popup header { view-transition-name: top; }
+#undo { view-transition-name: undo; }
+#bar { view-transition-name: bar; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: .26s; animation-timing-function: cubic-bezier(.2, 0, 0, 1); overflow: clip; }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: .26s; }
+#list .first { view-transition-class: grows; }
+::view-transition-old(*):only-child { animation-duration: .1s; }
+::view-transition-old(.grows) { animation-duration: .1s; } /* كلامها الصغير يختفي بسرعة عشان ما يتداخل مع الكبير */
+#list .art { view-transition-class: art; }
+::view-transition-old(.art), ::view-transition-new(.art) { animation-duration: .26s; height: 100%; object-fit: cover; }

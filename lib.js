@@ -2,7 +2,7 @@
 import { ratingOf } from './filter.js';
 import { browserLang, setLang, t } from './i18n.js';
 
-export const VERSION = '2.4.1'; // نفس رقم manifest.json
+export const VERSION = '2.5.0'; // نفس رقم manifest.json
 
 export const EPIC_FEED =
   'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ar&country=SA&allowCountries=SA';
@@ -308,6 +308,7 @@ export async function loadState() {
   return {
     full, filter,
     agreed: full || Boolean(s.agreed),
+    pickedLang: s.pickedLang === true,
     shown: s.shown ?? {},
     epic: { ...epic, upcoming: rated(epic.upcoming) },
     gp: s.gp ?? { list: [], at: 0, failed: false },

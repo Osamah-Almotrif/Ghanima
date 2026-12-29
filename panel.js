@@ -1,7 +1,7 @@
 // اللوحة الجانبية: تفتح صفحة كل لعبة في نفس التبويب، وأنت تضغط زر المتجر.
 import { t } from './i18n.js';
 import { loadState, mark, opensHome, safeOpenUrl, saved, storeName, titleOf, waiting, worthText } from './lib.js';
-import { $, art, el, endText, fuse, join, storeText, translatePage } from './ui.js';
+import { $, art, copyName, el, endText, fuse, join, storeText, translatePage } from './ui.js';
 
 const mine = (await chrome.windows.getCurrent()).id;
 const getTour = async () => {
@@ -71,8 +71,8 @@ async function render() {
   }
   $('#where').textContent = t.of(tour.i + 1, tour.keys.length);
   const search = /[?&](q|term)=/.test(url);
-  $('#stage').replaceChildren(el('article', { className: 'first' }, art(g), fuse(g),
-    el('h3', {}, el('bdi', { textContent: titleOf(g) })),
+  $('#stage').replaceChildren(el('article', { className: 'first' }, art(g, true), fuse(g),
+    el('h3', {}, ...copyName(g)),
     el('p', { className: 'meta', textContent: join(storeText(g), worthText(g), !g.exact && endText(g)) }),
     el('p', { className: 'how', textContent: g.store === 'luna' ? t.howLuna(g.via) : search ? t.howSearch(storeName(g.store)) : opensHome(g.store) ? t.howHome(storeName(g.store)) : t.howPage }),
     el('div', { className: 'do stack' },
