@@ -61,7 +61,7 @@ export const LANGS = {
     heldTitle: (n) => `مخفية بسبب محتواها (${n})`, heldNote: 'مصنّفة إن فيها بعض المشاهد غير اللائقة.', showIt: 'اعرضها',
     unchecked: 'ما قدرت أفحص محتوى بعض الألعاب، فصورها مخفية.',
     noticeTitle: 'قبل ما تبدأ', agree: 'فهمت، كمّل',
-    filterNote: 'غنيمة تخفي الألعاب الإباحية، وما تطلّع صورة إلا للعبة انفحصت. الفحص يعتمد على تصنيف Steam، وممكن يفوته شي.',
+    filterNote: 'غنيمة تخفي الألعاب الإباحية وغير اللائقة، وما تطلّع صورة إلا للعبة انفحصت. الفحص يعتمد على تصنيف Steam، وممكن يفوته شي.',
     duty: 'اللي تفتحه وتاخذه وتلعبه على مسؤوليتك أنت، والمطوّر بريء من أي استخدام لها في شي محرّم أو مخالف. اللهم قد بلّغت.',
     fullCopy: 'نسخة محلية: تطلّع كل الألعاب بدون فلتر.',
 
@@ -128,7 +128,7 @@ export const LANGS = {
     heldTitle: (n) => `Hidden for their content (${n})`, heldNote: 'Rated as having some nudity or sexual content.', showIt: 'Show',
     unchecked: "Couldn't check some games, so their pictures are hidden.",
     noticeTitle: 'Before you start', agree: 'Got it, continue',
-    filterNote: 'Ghanima hides sexual games, and only shows pictures of games it has checked. The check relies on Steam ratings and can miss things.',
+    filterNote: 'Ghanima hides games with sexual or inappropriate content, and only shows pictures of games it has checked. The check relies on Steam ratings and can miss things.',
     duty: 'What you open, get, and play is your own responsibility. The developer is not responsible for how you use Ghanima.',
     fullCopy: 'Local copy: shows every game, with no filter.',
 

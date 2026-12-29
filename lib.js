@@ -2,7 +2,7 @@
 import { ratingOf } from './filter.js';
 import { browserLang, setLang, t } from './i18n.js';
 
-export const VERSION = '2.4.0'; // نفس رقم manifest.json
+export const VERSION = '2.4.1'; // نفس رقم manifest.json
 
 export const EPIC_FEED =
   'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ar&country=SA&allowCountries=SA';
