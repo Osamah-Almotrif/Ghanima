@@ -29,6 +29,21 @@
 
 It never presses the store's button for you. Make sure the price is zero before you get any game.
 
+## Content filter
+
+Ghanima checks each game's content rating on Steam before showing it:
+
+| Rating | What happens |
+|---|---|
+| Sexual game | Never shown, not in the list and not in alerts |
+| Has some nudity or sexual scenes | Listed by name only, without a picture, in a "Hidden for their content" section |
+| No rating found | Shown without its picture, with a note |
+| None of these | Shown as usual |
+
+The filter can miss things, because it depends on what each developer declared on Steam. To correct it, [`filter.txt`](filter.txt) is a manual list of games to block or allow. Changes there reach everyone without an update. If something slips through, [open an issue](https://github.com/Osamah-Almotrif/Ghanima/issues).
+
+**Your responsibility:** what you open, get, and play is up to you. The developer is not responsible for how you use Ghanima.
+
 ## Install
 
 1. Open [Ghanima on the Chrome Web Store](https://chromewebstore.google.com/detail/ncolcdjlcmiknjmhgmpjjaplicibokjn).
@@ -75,10 +90,12 @@ The lists are global, so some games may not be available in your country. The Ep
 
 - No access to your accounts, cookies, browsing history, or the pages you visit.
 - Your settings and game list stay in your browser.
-- It reads three sources, and `manifest.json` blocks connections to anything else:
+- It connects to these only, and `manifest.json` blocks connections to anything else:
   - Epic's official list
   - [LootScraper](https://github.com/eikowagenknecht/lootscraper) for Luna and part of Steam
   - [GamerPower](https://www.gamerpower.com/) for the other stores
+  - Steam, to look up the content rating of each game in the list
+  - `filter.txt` in this repository, the filter's manual list
 - Game pictures load from Epic, Amazon, Steam, and GamerPower servers.
 - It only opens official store sites. Every link is built on the store's official domain or checked against it.
 
@@ -93,6 +110,7 @@ Open `i18n.js`, copy the whole `en` block, translate it, and give it its own lan
 | `manifest.json` | Extension definition and permissions |
 | `i18n.js` | All text, in every language |
 | `lib.js` | Stores, reading the lists, and allowed sites |
+| `filter.js` / `filter.txt` | The content filter and its manual list |
 | `background.js` | Regular checks and alerts |
 | `popup.html` / `popup.js` | The popup and settings |
 | `panel.html` / `panel.js` | The side panel |

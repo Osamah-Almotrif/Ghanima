@@ -1,2 +1,5 @@
 # Store listing files, kept on my PC only
 store/
+
+# Local testing flag
+local.json

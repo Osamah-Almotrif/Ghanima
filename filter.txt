@@ -1,0 +1,5 @@
+# قائمة يدوية لفلتر غنيمة. Manual list for the Ghanima content filter.
+# سطر لكل لعبة، بنفس اسمها في القائمة. One game per line, named as in the list.
+#   - اسم اللعبة    يمنعها عن كل المستخدمين / blocks it for everyone
+#   + اسم اللعبة    يسمح فيها وبصورتها / allows it, with its picture
+- PInlody Midnight Gold

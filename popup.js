@@ -1,8 +1,8 @@
 import { LANGS, t } from './i18n.js';
 import {
-  ROUNDS, STORES, daysSince, doneRound, dueRounds, loadState, mark, overview, safeOpenUrl, saveSettings, saved, storeName, timeLeft, titleOf, VERSION, waiting, worthText,
+  ROUNDS, STORES, daysSince, doneRound, dueRounds, loadState, mark, overview, safeOpenUrl, saveSettings, saved, showAnyway, storeName, timeLeft, titleOf, VERSION, waiting, worthText,
 } from './lib.js';
-import { $, art, el, endText, fuse, join, storeText, translatePage, urgent, when } from './ui.js';
+import { $, art, el, endText, fuse, join, ratingText, storeText, translatePage, urgent, when } from './ui.js';
 
 const set = (o) => chrome.storage.local.set(o);
 
@@ -106,7 +106,8 @@ function big(g, alone) {
 function row(g) {
   const n = el('article', { className: 'row' }, art(g),
     el('div', {}, heading(g, false), el('p', { className: 'meta', textContent: join(storeText(g), worthText(g)) }),
-      el('p', { className: urgent(g) ? 'meta urgent' : 'meta', textContent: endText(g) })), buttons(g, false));
+      el('p', { className: urgent(g) ? 'meta urgent' : 'meta', textContent: endText(g) }),
+      ratingText(g) && el('p', { className: 'meta tag', textContent: ratingText(g) })), buttons(g, false));
   n.dataset.key = g.key;
   return n;
 }
@@ -126,6 +127,8 @@ const lastRound = (at) => (at ? t.lastChecked(daysSince(at)) : t.neverChecked);
 async function render() {
   const s = await loadState();
   translatePage();
+  $('#notice').hidden = s.agreed;
+  $('#all').hidden = !s.agreed;
   const list = waiting(s);
   const seen = overview(s);
   const { epic, gp, luna, steam, settings } = s;
@@ -141,8 +144,9 @@ async function render() {
   if (lost(luna) && settings.stores.luna) down.push('Amazon Luna');
   if (lost(steam) && settings.stores.steam) down.push('Steam');
   if (gp.failed) down.push('GamerPower');
-  $('#problem').hidden = !down.length;
-  $('#problem').textContent = t.problem(t.list(down));
+  const unchecked = s.filter.failed && s.games.some((g) => g.rating === 'unknown');
+  $('#problem').hidden = !down.length && !unchecked;
+  $('#problem').textContent = [down.length && t.problem(t.list(down)), unchecked && t.unchecked].filter(Boolean).join(' ');
 
   // فتحت صفحتها؟ الأداة ما تشوف مكتبتك، فتسألك.
   const asked = list.filter((g) => s.opened[g.key]).slice(0, 2);
@@ -169,6 +173,12 @@ async function render() {
   ]);
   $('#hiddenBy').hidden = !hidden;
   $('#hiddenBy span').textContent = t.hiddenBy(hidden);
+
+  $('#held').hidden = !seen.held.length;
+  $('#held summary').textContent = t.heldTitle(seen.held.length);
+  $('#held div').replaceChildren(...seen.held.map((g) => el('article', { className: 'row small bare' },
+    el('div', {}, el('h3', {}, el('bdi', { textContent: titleOf(g) })), el('p', { className: 'meta', textContent: join(storeText(g), worthText(g)) })),
+    el('div', { className: 'do' }, el('button', { className: 'got', textContent: t.showIt, ariaLabel: `${t.showIt}: ${titleOf(g)}`, on: { click: async () => { await showAnyway(g.key); await showInList(g); } } })))));
 
   $('#done').hidden = !seen.done.length;
   if (!list.length !== wasEmpty) { wasEmpty = !list.length; $('#done').open = wasEmpty; } // تنفتح لحالها لما تفضى القائمة
@@ -222,6 +232,7 @@ function storeHint({ games, addons }) {
 }
 
 function renderSettings(s, seen) {
+  $('#filterNote').textContent = s.full ? t.fullCopy : `${t.filterNote} ${t.duty}`;
   const at = document.activeElement?.id;
   options('lang', Object.entries(LANGS).map(([id, l]) => [id, l.label]));
   options('minWorth', [0, 5, 10, 20].map((n) => [n, n ? t.dollars(n) : t.anyPrice]));
@@ -241,6 +252,7 @@ for (const id of ['dlc', 'notifyNew']) $(`#${id}`).addEventListener('change', (e
 for (const id of ['minWorth', 'remindHours', 'everyHours']) $(`#${id}`).addEventListener('change', (e) => save((x) => { x[id] = Number(e.target.value); }));
 $('#lang').addEventListener('change', (e) => save((x) => { x.lang = e.target.value; }));
 
+$('#agree').addEventListener('click', act(() => set({ agreed: Date.now() })));
 $('#hiddenBy button').addEventListener('click', () => $('#gear').click());
 $('#gear').addEventListener('click', () => {
   const opening = $('#settings').hidden;

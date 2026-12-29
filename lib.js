@@ -1,7 +1,8 @@
 // غنيمة: جلب القوائم وتنظيفها. ما فيه أي كود يلمس حساباتك.
+import { ratingOf } from './filter.js';
 import { browserLang, setLang, t } from './i18n.js';
 
-export const VERSION = '2.3.2'; // نفس رقم manifest.json
+export const VERSION = '2.4.0'; // نفس رقم manifest.json
 
 export const EPIC_FEED =
   'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ar&country=SA&allowCountries=SA';
@@ -259,23 +260,26 @@ export function merge(epic, gp, luna = [], steam = []) {
 
 const active = (state, now) => (state.games ?? []).filter((g) => !g.end || g.end > now);
 const finished = (state, g) => Boolean(state.claimed[g.key] || state.ignored[g.key]);
+// فيها مشاهد وما طلبت تشوفها: يطلع اسمها في قسم المخفية بس
+const held = (state, g) => g.rating === 'some' && !state.shown[g.key];
 const cheap = (state, g) => !(g.exact && g.store === 'epic') && g.usd != null && g.usd < state.settings.minWorth; // عروض Epic الأسبوعية تظهر دايم
 
 export const waiting = (state, now = Date.now()) => active(state, now).filter((g) => state.settings.stores[g.store]
-  && !finished(state, g) && (state.settings.dlc || !g.dlc) && !cheap(state, g));
+  && !finished(state, g) && !held(state, g) && (state.settings.dlc || !g.dlc) && !cheap(state, g));
 
 // وش فيه الحين، ووش المخفي عنك وليش. عشان ما تحس إن الأداة خربانة وهي بس مخفية شي.
 export function overview(state, now = Date.now()) {
   const { stores, dlc } = state.settings;
   const all = active(state, now);
   const on = all.filter((g) => stores[g.store]);
-  const left = on.filter((g) => !finished(state, g));
+  const left = on.filter((g) => !finished(state, g) && !held(state, g));
   return {
     stores: Object.fromEntries(Object.keys(STORES).map((id) => {
       const mine = all.filter((g) => g.store === id);
       return [id, { games: mine.filter((g) => !g.dlc).length, addons: mine.filter((g) => g.dlc).length }];
     })),
     done: on.filter((g) => finished(state, g)),
+    held: on.filter((g) => !finished(state, g) && held(state, g) && (dlc || !g.dlc)),
     addons: dlc ? 0 : left.filter((g) => g.dlc).length,
     cheap: left.filter((g) => (dlc || !g.dlc) && cheap(state, g)).length,
     off: all.filter((g) => !stores[g.store] && !g.dlc && !finished(state, g)).length,
@@ -296,12 +300,20 @@ export async function loadState() {
   const s = await chrome.storage.local.get(null);
   const lang = s.settings?.lang ?? (s.version && !s.i18n ? 'ar' : browserLang()); // نسخة قديمة قبل اللغات؟ تبقى عربي
   setLang(lang);
+  const full = s.full === true;
+  const filter = s.filter ?? {};
+  // الإباحية تطلع من هنا، فما توصل لا للقائمة ولا للتنبيهات ولا للأرقام.
+  const rated = (list) => (full ? list : list.map((g) => ({ ...g, rating: g.mystery ? 'clean' : ratingOf(g.title, filter) })).filter((g) => g.rating !== 'adult'));
+  const epic = s.epic ?? { current: [], upcoming: [], at: 0, failed: false };
   return {
-    epic: s.epic ?? { current: [], upcoming: [], at: 0, failed: false },
+    full, filter,
+    agreed: full || Boolean(s.agreed),
+    shown: s.shown ?? {},
+    epic: { ...epic, upcoming: rated(epic.upcoming) },
     gp: s.gp ?? { list: [], at: 0, failed: false },
     luna: s.luna ?? { list: [], at: 0, failed: false },
     steam: s.steam ?? { list: [], at: 0, failed: false },
-    games: s.games ?? [],
+    games: rated(s.games ?? []),
     claimed: s.claimed ?? {},
     ignored: s.ignored ?? {},
     rounds: s.rounds ?? {},
@@ -325,6 +337,13 @@ export async function mark(g, as) {
   delete s.opened[g.key];
   if (as) s[as][g.key] = { title: g.title, store: g.store, usd: g.usd ?? null, at: Date.now() };
   await chrome.storage.local.set({ claimed: s.claimed, ignored: s.ignored, opened: s.opened });
+  await tell();
+}
+
+// "اعرضها": لعبة فيها مشاهد واخترت بنفسك إنها ترجع للقائمة
+export async function showAnyway(key) {
+  const { shown } = await loadState();
+  await chrome.storage.local.set({ shown: { ...shown, [key]: Date.now() } });
   await tell();
 }
 

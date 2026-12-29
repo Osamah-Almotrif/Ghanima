@@ -20,16 +20,25 @@
 </header>
 
 <main id="home">
+  <section id="notice" hidden>
+    <h2 data-t="noticeTitle"></h2>
+    <p data-t="filterNote"></p>
+    <p data-t="duty"></p>
+    <button id="agree" class="go" data-t="agree"></button>
+  </section>
+  <div id="all" hidden>
   <p id="problem" hidden></p>
   <div id="ask"></div>
   <div id="list"></div>
   <section id="rounds" class="plain" hidden><h2 data-t="roundsTitle"></h2><div></div></section>
   <section id="soon" class="plain" hidden><h2 data-t="soonTitle"></h2><ul></ul></section>
   <p id="hiddenBy" class="plain" hidden><span></span> <button data-t="change"></button></p>
+  <details id="held" class="plain" hidden><summary></summary><p class="meta" data-t="heldNote"></p><div></div></details>
   <details id="done" class="plain" hidden><summary></summary><div></div></details>
   <div id="foot">
     <p id="undo" role="status" hidden><span></span><button data-t="undo"></button></p>
     <div id="bar" hidden><button id="tour" class="go"></button></div>
+  </div>
   </div>
 </main>
 
@@ -59,6 +68,7 @@
   <section id="claimed" class="kept" hidden><h2 data-t="claimedTitle"></h2><p></p><ul></ul></section>
   <section id="ignored" class="kept" hidden><h2 data-t="ignoredTitle"></h2><ul></ul></section>
   <p class="note" data-t="note"></p>
+  <p class="note" id="filterNote"></p>
 </main>
 <script type="module" src="popup.js"></script>
 </body>

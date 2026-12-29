@@ -46,8 +46,14 @@ export function translatePage() {
   document.body.classList.add('ready');
 }
 
+export const ratingText = (g) => t.ratings[g.rating] ?? '';
+
 export function art(g) {
   const box = el('div', { className: 'art' });
+  if (g.rating && g.rating !== 'clean') { // ما تطلع صورة إلا للي انفحصت وطلعت نظيفة
+    box.append(el('div', { className: 'off' }, el('i'), el('span', { textContent: ratingText(g) })));
+    return box;
+  }
   const src = safeImageUrl(g.image);
   if (src) box.append(el('img', { src, alt: '', on: { error: (e) => e.target.remove() } }));
   return box;

@@ -1,3 +1,4 @@
+import { isLocal, rateAll } from './filter.js';
 import { t } from './i18n.js';
 import {
   EPIC_FEED, GP_FEED, HOUR, LUNA_FEED, ROUNDS, STEAM_DLC_FEED, STEAM_FEED, dueRounds, loadState, merge, parseEpic, parseGamerPower, parseLuna, parseSteam, safeOpenUrl, storeName, timeLeft, titleOf, VERSION, waiting,
@@ -35,7 +36,10 @@ async function runCheck() {
   const luna = l.status === 'fulfilled' ? { list: l.value, at: now, failed: false } : { ...s.luna, failed: true };
   const steam = st.status === 'fulfilled' ? { list: st.value, at: now, failed: false } : { ...s.steam, failed: true };
   const games = merge(epic.current, gp.list, luna.list, steam.list);
-  await set({ epic, gp, luna, steam, games, version: VERSION, ...(!s.i18n && { i18n: true, settings: s.settings }) }); // يثبّت اللغة أول مرة
+  // تنفحص قبل ما تنحفظ، عشان ما تطلع لعبة أو يجي تنبيه قبل الفلتر.
+  const full = await isLocal();
+  const filter = full ? {} : await rateAll([...games, ...epic.upcoming].filter((x) => !x.mystery).map((x) => x.title), s.filter, get);
+  await set({ epic, gp, luna, steam, games, filter, full, version: VERSION, ...(!s.i18n && { i18n: true, settings: s.settings }) }); // يثبّت اللغة أول مرة
   await announce();
   await schedule();
   return true;
@@ -80,7 +84,8 @@ async function announce(quiet = false) {
   for (const log of [notified, reminded]) {
     for (const k of Object.keys(log)) if (!live.has(k) && now - log[k] > 30 * 24 * HOUR) delete log[k];
   }
-  await set({ notified, reminded, roundsTold: s.roundsTold });
+  for (const k of Object.keys(s.shown)) if (!live.has(k) && now - s.shown[k] > 30 * 24 * HOUR) delete s.shown[k];
+  await set({ notified, reminded, shown: s.shown, roundsTold: s.roundsTold });
   await badge();
 }
 

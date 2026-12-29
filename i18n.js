@@ -57,6 +57,14 @@ export const LANGS = {
     claimedTitle: 'اللي أخذتها', ignoredTitle: 'اللي ما تبيها', putBack: 'رجّعها للقائمة', putBackLabel: (g) => `رجّع ${g} للقائمة`,
     note: 'ما عندها صلاحية على حساباتك ولا على المواقع اللي تتصفحها، وما تفتح لك إلا مواقع المتاجر الرسمية. عروض Epic الأسبوعية من Epic نفسها، وأسماء بقية الألعاب من قوائم GamerPower.com وLootScraper العامة. القوائم ما تعرف وش المتاح في بلدك، فبعضها ممكن ما ينفتح لك.',
 
+    ratings: { some: 'فيها مشاهد غير لائقة', unknown: 'ما لقينا لها تصنيف' },
+    heldTitle: (n) => `مخفية بسبب محتواها (${n})`, heldNote: 'مصنّفة إن فيها بعض المشاهد غير اللائقة.', showIt: 'اعرضها',
+    unchecked: 'ما قدرت أفحص محتوى بعض الألعاب، فصورها مخفية.',
+    noticeTitle: 'قبل ما تبدأ', agree: 'فهمت، كمّل',
+    filterNote: 'غنيمة تخفي الألعاب الإباحية، وما تطلّع صورة إلا للعبة انفحصت. الفحص يعتمد على تصنيف Steam، وممكن يفوته شي.',
+    duty: 'اللي تفتحه وتاخذه وتلعبه على مسؤوليتك أنت، والمطوّر بريء من أي استخدام لها في شي محرّم أو مخالف. اللهم قد بلّغت.',
+    fullCopy: 'نسخة محلية: تطلّع كل الألعاب بدون فلتر.',
+
     tookTitle: (n) => `أخذت ${n}`, waitingTitle: (n) => `${n} تنتظرك`,
     remaining: (n) => `باقي ${n}.`, allDone: 'ما بقى شي، تقدر تقفل اللوحة.', tourIntro: 'تفتح لك صفحة كل لعبة، تاخذها من المتجر، وتنتقل للي بعدها.',
     goOn: 'كمّل الباقي', start: 'ابدأ', of: (i, n) => `${i} من ${n}`,
@@ -115,6 +123,14 @@ export const LANGS = {
     everyHours: 'Check the stores', every: { 1: 'Every hour', 3: 'Every 3 hours', 6: 'Every 6 hours', 12: 'Every 12 hours', 24: 'Once a day' },
     claimedTitle: 'Games you got', ignoredTitle: 'Games you hid', putBack: 'Put back', putBackLabel: (g) => `Put ${g} back in the list`,
     note: "Ghanima has no access to your accounts or the sites you visit, and it only opens official store sites. Weekly Epic offers come from Epic itself, and the other game names from the public GamerPower.com and LootScraper lists. The lists don't know what's available in your country, so some games may not open for you.",
+
+    ratings: { some: 'Has some sexual or nude scenes', unknown: 'No content rating found' },
+    heldTitle: (n) => `Hidden for their content (${n})`, heldNote: 'Rated as having some nudity or sexual content.', showIt: 'Show',
+    unchecked: "Couldn't check some games, so their pictures are hidden.",
+    noticeTitle: 'Before you start', agree: 'Got it, continue',
+    filterNote: 'Ghanima hides sexual games, and only shows pictures of games it has checked. The check relies on Steam ratings and can miss things.',
+    duty: 'What you open, get, and play is your own responsibility. The developer is not responsible for how you use Ghanima.',
+    fullCopy: 'Local copy: shows every game, with no filter.',
 
     tookTitle: (n) => `You got ${n}`, waitingTitle: (n) => `${n} waiting`,
     remaining: (n) => `${n} left.`, allDone: 'Nothing left. You can close this panel.', tourIntro: 'Opens each game page for you. Get it from the store, then move to the next.',
